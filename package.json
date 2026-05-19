@@ -1,0 +1,38 @@
+{
+  "name": "pipink-huacloud",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@10.33.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "pnpm build && node ./scripts/run-wrangler.mjs dev",
+    "deploy:worker": "pnpm build && node ./scripts/run-wrangler.mjs deploy",
+    "check": "tsc --noEmit"
+  },
+  "cloudflare": {
+    "bindings": {
+      "LINK_STORE": {
+        "description": "KV namespace used to store the current upstream target URL and the public access token."
+      },
+      "ADMIN_KEY": {
+        "description": "Secret used to sign in to /admin and authorize admin API requests."
+      },
+      "INITIAL_ACCESS_TOKEN": {
+        "description": "Optional initial public token. If omitted, pipink generates one after the first successful admin login."
+      }
+    }
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "vue-i18n": "^11.3.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260418.0",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "typescript": "^5.9.3",
+    "vite": "^6.3.5",
+    "wrangler": "^4.13.2"
+  }
+}

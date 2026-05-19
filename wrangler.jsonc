@@ -1,0 +1,17 @@
+{
+  "name": "pipink-huacloud",
+  "main": "src/api/index.ts",
+  "compatibility_date": "2026-04-21",
+  "assets": {
+    "directory": "./dist"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "LINK_STORE",
+      "id": "4e8b4695b2624eae8b64adac733999bc"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
